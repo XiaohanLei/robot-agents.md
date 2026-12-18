@@ -1,4 +1,4 @@
-**Robot AGENTS.md**　·　[直接看规则](AGENTS.md)　·　[English](README.md)
+**Robot AGENTS.md**　·　[直接看规则](AGENTS.md)　·　[English](README.md)　·　[MIT 许可证](LICENSE)
 
 # 检查都过了，Agent 又加了一项。
 

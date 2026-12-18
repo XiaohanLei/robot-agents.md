@@ -1,4 +1,4 @@
-**Robot AGENTS.md**　·　[Get the file](AGENTS.md)　·　[简体中文](README.zh-CN.md)
+**Robot AGENTS.md**　·　[Get the file](AGENTS.md)　·　[简体中文](README.zh-CN.md)　·　[MIT](LICENSE)
 
 # All checks passed. The agent added one more.
 
