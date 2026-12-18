@@ -1,8 +1,16 @@
-**Robot AGENTS.md**　·　[直接看规则](AGENTS.md)　·　[English](README.md)　·　[MIT 许可证](LICENSE)
+# Robot AGENTS.md
 
-# 检查都过了，Agent 又加了一项。
+一份给 AI Agent 用的 `AGENTS.md`，适用于机器人仿真和真机实验。
+
+[查看完整规则](AGENTS.md) · [English](README.md)
 
 ![Agent 反复检查，自己又加了一把锁，机械臂还在原地等。](robot.svg)
+
+## 为什么写这份文件
+
+用 Agent 跑机器人实验时，我常遇到两个问题。它会反复做刚刚通过的检查，有时还会把自己的猜测当成硬件要求，拦下原本可以运行的实验。
+
+举个单相机抓取的例子。
 
 > **你**　帮我跑一次抓取策略。
 >
@@ -12,9 +20,9 @@
 >
 > **Agent**　未检测到第二台相机，已阻止运行。
 
-**检查了两遍，机械臂一下没动。** 这个例子里，抓取策略只用一路图像。整个项目里，唯一需要第二台相机的，是 Agent 刚写的那段检查代码。
+这套抓取策略只用一路图像。整个项目里，唯一需要第二台相机的，是 Agent 刚写的那几行检查代码。
 
-这份 [**AGENTS.md**](AGENTS.md) 给做机器人实验的 Agent 定了五条规则。这里最管用的是第三条，**限制要有依据**。
+这就是第三条规则的由来。**限制要有依据。** 每次新增限制前，Agent 都应该能回答这两个问题。
 
 *这项检查能防止什么具体问题？依据是什么？*
 
@@ -47,3 +55,5 @@
 ---
 
 单文件的形式受 [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) 启发。文件格式见 [AGENTS.md](https://agents.md/)。
+
+License · [MIT](LICENSE)

@@ -1,8 +1,14 @@
-**Robot AGENTS.md**　·　[Get the file](AGENTS.md)　·　[简体中文](README.zh-CN.md)　·　[MIT](LICENSE)
+# Robot AGENTS.md
 
-# All checks passed. The agent added one more.
+A single `AGENTS.md` file for AI agents running robotics experiments in simulation and on real hardware.
+
+[Read the guidelines](AGENTS.md) · [简体中文](README.zh-CN.md)
 
 ![The agent repeats a passed check, adds a lock, and leaves the robot arm waiting.](robot.svg)
+
+## Why I wrote this
+
+When I ask an agent to run a policy, it sometimes repeats checks that just passed or adds requirements the robot never had. Here's an example.
 
 > **You** — Run the pick policy once.
 >
@@ -12,9 +18,9 @@
 >
 > **Agent** — Second camera missing. Run blocked.
 
-**Two preflights. Zero rollouts.** In this example, the policy takes one camera feed. The only thing that requires a second camera is the check the agent just wrote.
+The policy uses one camera. The only code that needs a second one is the check the agent just wrote.
 
-[**AGENTS.md for Robotics**](AGENTS.md) gives the agent five rules for running experiments. The one that matters here is **Evidence Before Constraints**.
+The third guideline, **Evidence Before Constraints**, asks the agent to justify each new restriction.
 
 *What failure would this check prevent, and what evidence supports it?*
 
@@ -47,3 +53,5 @@ Check the log. Did the agent reuse the valid result? Did it start exactly one ro
 ---
 
 The single-file approach was inspired by [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills). Learn more about the [AGENTS.md format](https://agents.md/).
+
+License · [MIT](LICENSE)
