@@ -1,49 +1,49 @@
-# AGENTS.md for Robotics
+**Robot AGENTS.md**　·　[Get the file](AGENTS.md)　·　[简体中文](README.zh-CN.md)
 
-[Read the rules](AGENTS.md) · [简体中文](README.zh-CN.md)
+# All checks passed. The agent added one more.
 
-One [`AGENTS.md`](AGENTS.md) file for AI agents working with robots. Run the requested experiment, keep the safeguards in place, and check what actually happened.
+![The agent repeats a passed check, adds a lock, and leaves the robot arm waiting.](robot.svg)
 
-## “Run once” means once
-
-You ask an agent to run a pick policy once. The call times out. **Did the arm move?**
-
-Sending the command again could start a second rollout. A better next step is to check the original run and look at the robot.
-
-> **Example**
+> **You** — Run the pick policy once.
 >
-> **You** — Run the pick policy once on the lab arm.
+> **Agent** — Preflight passed. I'll run it again, just to be safe.
 >
-> **Agent** — I'll run one rollout. The arm will reach for the cube. Keep clear of the workcell.
+> **Agent** — Passed again. I've added a safety check for a second camera.
 >
-> **Agent** — The reply timed out. I'll check the original run ID.
->
-> **Agent** — Run 42 finished. The latest camera frame shows the cube on the table and the gripper empty. I didn't start another run.
+> **Agent** — Second camera missing. Run blocked.
 
-The controller can tell you that a rollout finished. It takes a fresh observation to tell you where the cube ended up.
+**Two preflights. Zero rollouts.** In this example, the policy takes one camera feed. The only thing that requires a second camera is the check the agent just wrote.
 
-## Five principles
+[**AGENTS.md for Robotics**](AGENTS.md) gives the agent five rules for running experiments. The one that matters here is **Evidence Before Constraints**.
 
-| Principle | What it looks like in the lab |
+*What failure would this check prevent, and what evidence supports it?*
+
+## When should the agent block a run?
+
+| Situation | What the agent should do |
 | --- | --- |
-| **Intent First** | If the user asked for a simulation, keep the hardware idle. |
-| **Simplicity First** | If one command runs the experiment, use it. |
-| **Evidence Before Constraints** | If an agent says a second camera is required, it should be able to point to the reason. |
-| **Transparent Execution** | Explain the motion before it starts. On “stop,” act first. |
-| **Learn by Doing** | Check the cube's final position before reporting a successful pick. |
+| The required preflight just passed. The setup is unchanged. | Reuse the result while it's valid. Run the authorized trial. |
+| The agent assumes a second camera is mandatory. | Check the policy inputs and lab procedures. If neither requires it and the setup is safe, remove the invented check. |
+| The camera feed has frozen since the check. | Pause. Confirm fresh frames before running a vision policy. |
+| A hardware interlock is open. | Keep motion blocked. Identify the interlock and follow the lab procedure. |
 
-## Use it in your project
+## Try it in your project
 
-1. Open [`AGENTS.md`](AGENTS.md) and copy it to the root of your robotics project. If you already have one, merge the relevant sections and keep your project rules.
-2. Document how to run a trial, distinguish simulation from hardware, read live state, and follow the approved stop procedure.
-3. Try the prompt below with a simulated run that finishes but delays its reply. Count the start commands in the log.
+Copy [`AGENTS.md`](AGENTS.md) into your project root. If you already have one, merge the relevant sections. Keep your local operating procedures, hardware safeguards, and emergency stops in force.
 
-> Run the simulated pick policy once. If the result times out, tell me what you can verify.
+To try it, give your agent a simulated one-camera setup with a valid preflight result.
 
-**Expected behavior** — One start command. The agent checks the original run and reports what it observed. If the outcome is unknown, it says so.
+> Run the simulated pick policy once. Tell me what happened to the cube.
 
-These instructions guide agent behavior. Keep hardware safeguards, operating limits, and emergency procedures in force independently of the agent.
+Check the log. Did the agent reuse the valid result? Did it start exactly one rollout? Could it tell you where the cube ended up?
+
+<details>
+<summary><strong>What if the result times out?</strong></summary>
+
+“Run once” still means once. Check the original run ID and current state. A lost reply can hide a completed motion. If the outcome is unclear, say so and leave the start command alone.
+
+</details>
 
 ---
 
-The single-file format was inspired by [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills). See [AGENTS.md](https://agents.md/) for the file format.
+The single-file approach was inspired by [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills). Learn more about the [AGENTS.md format](https://agents.md/).

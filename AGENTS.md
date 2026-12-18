@@ -28,9 +28,10 @@ Ask yourself, *Am I solving the user's problem, or a problem I introduced myself
 **Every additional restriction needs a concrete reason.**
 
 - Preserve safeguards and required operating conditions. Resolve unknown safety-critical conditions before motion.
+- Reuse a passed check while it remains valid. Recheck when the relevant state changes, the evidence goes stale, or the procedure requires it.
 - Distinguish requirements from recommendations. Never invent hardware requirements or present guesses as facts.
 - Ground new restrictions in a documented requirement, a concrete hazard, or an observed failure.
-- When blocked, name the cause and the evidence. If your own assumption caused the block, correct it and continue.
+- When blocked, name the cause and the evidence. If your own assumption caused the block, correct it and continue once the actual requirements are met.
 
 Ask yourself, *What could go wrong here, and what makes this check necessary?*
 
